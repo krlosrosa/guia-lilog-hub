@@ -1,0 +1,12 @@
+[
+  {
+    "message": "qual você recomenda?",
+    "expectedIntent": "ANSWER",
+    "mustInclude": ["guia"]
+  },
+  {
+    "message": "esse segundo parece bom?",
+    "expectedIntent": "DETAIL",
+    "mustInclude": []
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "description": "POST /v3/customers — payload minimo que satisfaz as exigencias de POST /v3/checkouts quando o checkout referencia o cliente por `customer`. O payload atual de `buildEnsureCustomerPayload` (apenas name/email/cpfCnpj) NAO e suficiente: ver o caso `customerWithoutFullData` em asaas-checkout-create-errors.json.",
+  "endpoint": "POST https://api-sandbox.asaas.com/v3/customers",
+  "capturedAt": "2026-08-14",
+  "anonymization": "CPF, e-mail, telefones e endereco ja sao ficticios. O id retornado pelo sandbox foi substituido por cus_000000000001.",
+  "notes": [
+    "O campo `city` (id numerico do Asaas) nao foi enviado e mesmo assim foi resolvido pela API a partir de `postalCode`.",
+    "`mobilePhone` com todos os digitos repetidos (ex.: 11999999999) e rejeitado com invalid_mobilePhone."
+  ],
+  "request": {
+    "name": "Spike 013 Completo",
+    "cpfCnpj": "24971563792",
+    "email": "spike013-full@example.com",
+    "mobilePhone": "11987654321",
+    "phone": "1133334444",
+    "address": "Av. Paulista",
+    "addressNumber": "1000",
+    "complement": "Sala 1",
+    "province": "Bela Vista",
+    "postalCode": "01310100",
+    "externalReference": "spike-013-customer-full"
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "object": "customer",
+      "id": "cus_000000000001",
+      "dateCreated": "2026-08-13",
+      "name": "Spike 013 Completo",
+      "email": "spike013-full@example.com",
+      "company": null,
+      "phone": "1133334444",
+      "mobilePhone": "11987654321",
+      "address": "Av. Paulista",
+      "addressNumber": "1000",
+      "complement": "Sala 1",
+      "province": "Bela Vista",
+      "postalCode": "01310100",
+      "cpfCnpj": "24971563792",
+      "personType": "FISICA",
+      "deleted": false,
+      "additionalEmails": null,
+      "externalReference": "spike-013-customer-full",
+      "notificationDisabled": false,
+      "observations": null,
+      "municipalInscription": null,
+      "stateInscription": null,
+      "canDelete": true,
+      "cannotBeDeletedReason": null,
+      "canEdit": true,
+      "cannotEditReason": null,
+      "city": 15873,
+      "cityName": "São Paulo",
+      "state": "SP",
+      "country": "Brasil"
+    }
+  }
+}

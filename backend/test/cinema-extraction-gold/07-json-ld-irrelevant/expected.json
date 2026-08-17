@@ -1,0 +1,17 @@
+{
+  "weekStart": "2026-08-10",
+  "films": [
+    {
+      "title": "Comédia da Vizinhança",
+      "ticketUrl": null,
+      "sessions": [
+        {
+          "date": "2026-08-12",
+          "startTime": "16:00",
+          "priceFullCents": 2000,
+          "priceHalfCents": null
+        }
+      ]
+    }
+  ]
+}

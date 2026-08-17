@@ -1,0 +1,27 @@
+{
+  "description": "Tokenize credit card (BFF/server action — wire contract reference)",
+  "request": {
+    "customer": "cus_000000000001",
+    "creditCard": {
+      "holderName": "João da Silva",
+      "number": "4111111111111111",
+      "expiryMonth": "12",
+      "expiryYear": "2030",
+      "ccv": "123"
+    },
+    "creditCardHolderInfo": {
+      "name": "João da Silva",
+      "email": "joao@example.com",
+      "cpfCnpj": "12345678909",
+      "postalCode": "89010025",
+      "addressNumber": "100",
+      "phone": "47999999999"
+    },
+    "remoteIp": "203.0.113.10"
+  },
+  "response": {
+    "creditCardNumber": "4111",
+    "creditCardBrand": "VISA",
+    "creditCardToken": "tok_000000000002"
+  }
+}

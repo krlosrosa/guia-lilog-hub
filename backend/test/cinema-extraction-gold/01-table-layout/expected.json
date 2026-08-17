@@ -1,0 +1,22 @@
+{
+  "weekStart": "2026-08-11",
+  "films": [
+    {
+      "title": "O Grande Filme",
+      "sessions": [
+        {
+          "date": "2026-08-11",
+          "startTime": "19:30",
+          "priceFullCents": 2400,
+          "priceHalfCents": null
+        },
+        {
+          "date": "2026-08-13",
+          "startTime": "21:00",
+          "priceFullCents": 2600,
+          "priceHalfCents": null
+        }
+      ]
+    }
+  ]
+}

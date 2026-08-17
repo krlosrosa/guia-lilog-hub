@@ -1,0 +1,17 @@
+{
+  "weekStart": "2026-08-10",
+  "films": [
+    {
+      "title": "Thriller Silencioso",
+      "ticketUrl": null,
+      "sessions": [
+        {
+          "date": "2026-08-14",
+          "startTime": "22:10",
+          "priceFullCents": 2600,
+          "priceHalfCents": null
+        }
+      ]
+    }
+  ]
+}

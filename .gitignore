@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.next/
+coverage/
+.env.local
+.env.uat
+.env.prod
+.env.test
+!.env.local.example
+!.env.uat.example
+!.env.prod.example
+!.env.test.example
+.claude
+.cursor
+tasks
+
+
+# E2E / QA artifacts (regenerated per run — not source)
+test-results/
+playwright-report/
+qa-evidence/
+**/e2e/.auth/
+
+# Keep package env examples
+!**/.env.local.example
+!**/.env.uat.example
+!**/.env.prod.example
+!**/.env.test.example

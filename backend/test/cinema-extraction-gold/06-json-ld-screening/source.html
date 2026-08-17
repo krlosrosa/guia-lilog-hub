@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cine Estrutura — Programação</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "MovieTheater",
+            "name": "Cine Estrutura",
+            "url": "https://cine-estrutura.example"
+          },
+          {
+            "@type": "Movie",
+            "name": "Duna 2",
+            "description": "A jornada de Paul Atreides continua em Arrakis.",
+            "duration": "PT2H46M",
+            "contentRating": "14",
+            "image": "https://cine-estrutura.example/posters/duna-2.jpg"
+          },
+          {
+            "@type": "ScreeningEvent",
+            "startDate": "2026-08-12T19:30:00-03:00",
+            "videoFormat": "2D",
+            "location": { "@type": "Place", "name": "Sala 3" },
+            "workPresented": { "@type": "Movie", "name": "Duna 2" },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Inteira",
+                "price": "32.00",
+                "priceCurrency": "BRL",
+                "url": "https://ingressos.example/duna-2"
+              },
+              {
+                "@type": "Offer",
+                "name": "Meia-entrada",
+                "price": "16.00",
+                "priceCurrency": "BRL"
+              }
+            ]
+          },
+          {
+            "@type": "ScreeningEvent",
+            "startDate": "2026-08-13T21:00:00-03:00",
+            "videoFormat": "3D",
+            "location": { "@type": "MovieTheater", "name": "Cine Estrutura" },
+            "workPresented": {
+              "@type": "Movie",
+              "name": "Cidade Perdida",
+              "description": "Um cartógrafo procura uma cidade que ninguém mapeou.",
+              "duration": "PT1H52M",
+              "contentRating": "12"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": 28,
+              "priceCurrency": "BRL"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Cine Estrutura — Programação da semana</h1>
+
+    <section>
+      <h2>Duna 2</h2>
+      <p>Classificação: 14 anos — 166 min — 2D — Sala 3</p>
+      <p>Data da programação: 2026-08-12</p>
+      <p>Quarta-feira 19:30 — Inteira R$ 32,00 — Meia R$ 16,00</p>
+      <a href="https://ingressos.example/duna-2">Comprar ingresso</a>
+    </section>
+
+    <section>
+      <h2>Cidade Perdida</h2>
+      <p>Classificação: 12 anos — 112 min — 3D</p>
+      <p>Data da programação: 2026-08-13</p>
+      <p>Quinta-feira 21:00 — R$ 28,00</p>
+    </section>
+  </body>
+</html>

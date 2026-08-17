@@ -1,0 +1,10 @@
+{
+  "name": "Guia Comercial",
+  "short_name": "Guia",
+  "description": "Vitrine pública — descoberta de estabelecimentos locais",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#0d9488",
+  "lang": "pt-BR"
+}

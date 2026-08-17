@@ -1,0 +1,22 @@
+{
+  "weekStart": "2026-08-10",
+  "films": [
+    {
+      "title": "Filme JSON-LD",
+      "sessions": [
+        {
+          "date": "2026-08-12",
+          "startTime": "19:30",
+          "priceFullCents": 2400,
+          "priceHalfCents": null
+        },
+        {
+          "date": "2026-08-14",
+          "startTime": "21:00",
+          "priceFullCents": 2600,
+          "priceHalfCents": null
+        }
+      ]
+    }
+  ]
+}

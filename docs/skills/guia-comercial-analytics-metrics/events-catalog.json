@@ -1,0 +1,312 @@
+{
+  "$schema": "./events-catalog.schema (informal)",
+  "project": "guia-comercial",
+  "description": "Fonte canônica do plano de medição do projeto. Eventos, parâmetros e custom dimensions (GA4 web). Mantido por humanos; SKILL.md/DIGEST.md são derivados.",
+  "platforms": ["web"],
+  "naming": {
+    "convention": "snake_case",
+    "reserved_prefixes": ["ga_", "firebase_", "google_"],
+    "rules": [
+      "Começa com letra, sem espaços/acentos.",
+      "Reutilizar nomes de parâmetro entre eventos (ex: sempre billing_type).",
+      "Nenhum parâmetro carrega PII (email/CPF/telefone/nome)."
+    ]
+  },
+  "events": [
+    {
+      "name": "owner_subscription_start_click",
+      "description": "Dono clicou em 'Assinar Mensalidade' na visão geral de assinaturas (task 011)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "subscription_status", "type": "string", "description": "Status corrente da assinatura do estabelecimento (trial|suspended|awaiting_pricing)" }
+      ]
+    },
+    {
+      "name": "owner_subscription_cancel_start",
+      "description": "Dono abriu o diálogo de cancelamento da assinatura base (task 031)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "subscription_status", "type": "string", "description": "Status corrente da assinatura (active|grace|suspended)" }
+      ]
+    },
+    {
+      "name": "owner_subscription_cancel_confirm",
+      "description": "Dono confirmou o cancelamento da assinatura base (task 031)",
+      "platform": "web",
+      "key_event": true,
+      "params": [
+        { "name": "subscription_status", "type": "string", "description": "Status antes do cancelamento" },
+        { "name": "has_reason", "type": "boolean", "description": "Se motivo ou complemento foi informado" }
+      ]
+    },
+    {
+      "name": "owner_subscription_cancel_error",
+      "description": "Falha ao cancelar assinatura (task 031)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "subscription_status", "type": "string", "description": "Status no momento da tentativa" }
+      ]
+    },
+    {
+      "name": "owner_checkout_redirected",
+      "description": "Dono confirmou o resumo e foi redirecionado para o checkout hospedado do Asaas (task 013)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "item_type", "type": "string", "description": "base | module | service" },
+        { "name": "value", "type": "number", "description": "Valor em BRL congelado na sessão" }
+      ]
+    },
+    {
+      "name": "owner_checkout_returned",
+      "description": "Dono retornou do Asaas para uma página de callback (sucesso/cancelado/expirado) (task 013)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "checkout_result", "type": "string", "description": "processing | confirmed | canceled | expired | failed | poll_timeout" }
+      ]
+    },
+    {
+      "name": "owner_checkout_completed",
+      "description": "Polling confirmou fulfillment da sessão de checkout — conversão primária de monetização (011, assíncrono desde 013)",
+      "platform": "web",
+      "key_event": true,
+      "params": [
+        { "name": "billing_type", "type": "string", "description": "card | pix" },
+        { "name": "item_type", "type": "string", "description": "base | module | service" },
+        { "name": "value", "type": "number", "description": "Valor em BRL da contratação" }
+      ]
+    },
+    {
+      "name": "owner_addon_contracted",
+      "description": "Dono contratou módulo mensal ou serviço avulso no catálogo (task 011)",
+      "platform": "web",
+      "key_event": true,
+      "params": [
+        { "name": "item_type", "type": "string", "description": "module | service" },
+        { "name": "billing_type", "type": "string", "description": "card | pix" },
+        { "name": "value", "type": "number", "description": "Valor em BRL da contratação" }
+      ]
+    },
+    {
+      "name": "franchisee_commission_viewed",
+      "description": "Franqueado visualizou o painel/extrato de comissões (task 011)",
+      "platform": "web",
+      "key_event": false,
+      "params": []
+    },
+    {
+      "name": "franchisee_client_monitored",
+      "description": "Franqueado abriu contato (WhatsApp) com estabelecimento a partir do painel de clientes (task 011)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "client_payment_status", "type": "string", "description": "trial | active | grace | suspended" }
+      ]
+    },
+    {
+      "name": "admin_pricing_catalog_updated",
+      "description": "Super Admin atualizou preço de cidade ou item do catálogo global (task 011)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "config_target", "type": "string", "description": "city_price | catalog_module | catalog_service" }
+      ]
+    },
+    {
+      "name": "owner_reviews_viewed",
+      "description": "Dono abriu a tela de Avaliações do estabelecimento (task 023)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "review_state", "type": "string", "description": "with_reviews | empty" }
+      ]
+    },
+    {
+      "name": "owner_review_filter_applied",
+      "description": "Dono alterou filtro ou ordenação da lista de avaliações (task 023)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "review_filter", "type": "string", "description": "unanswered | answered | rating | sort" }
+      ]
+    },
+    {
+      "name": "owner_review_reply_submitted",
+      "description": "Dono publicou resposta pública a uma avaliação (task 023)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "review_rating", "type": "number", "description": "Nota da avaliação respondida (1-5)" }
+      ]
+    },
+    {
+      "name": "owner_review_reply_updated",
+      "description": "Dono editou ou removeu uma resposta já publicada (task 023)",
+      "platform": "web",
+      "key_event": false,
+      "params": []
+    },
+    {
+      "name": "owner_review_reported",
+      "description": "Dono denunciou uma avaliação para análise da plataforma (task 023)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "review_report_reason", "type": "string", "description": "offensive | fake_or_spam | not_a_customer | other" }
+      ]
+    },
+    {
+      "name": "franchisee_cinema_collection_started",
+      "description": "Franqueado iniciou coleta assistida de programação de cinema (task 032/033)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "extraction_layer", "type": "string", "description": "Camada da coleta anterior, quando aplicável (recoleta forçada)" },
+        { "name": "force_ai", "type": "boolean", "description": "true quando a coleta ignora camadas determinísticas" }
+      ]
+    },
+    {
+      "name": "franchisee_cinema_collection_completed",
+      "description": "Coleta de programação de cinema concluiu (sucesso ou falha) após polling (task 032)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "collection_result", "type": "string", "description": "succeeded | failed" },
+        { "name": "extraction_layer", "type": "string", "description": "STRUCTURED_DATA | SITE_ADAPTER | TEMPLATE | LLM" }
+      ]
+    },
+    {
+      "name": "franchisee_cinema_agenda_saved",
+      "description": "Franqueado salvou a agenda semanal de cinema após revisão (task 032)",
+      "platform": "web",
+      "key_event": false,
+      "params": []
+    },
+    {
+      "name": "franchisee_cinema_agenda_finalized",
+      "description": "Franqueado marcou a agenda semanal de cinema como finalizada (task 032)",
+      "platform": "web",
+      "key_event": false,
+      "params": []
+    },
+    {
+      "name": "franchisee_cinema_template_approved",
+      "description": "Franqueado aprovou um padrão candidato de extração de cinema (task 034)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "template_version", "type": "number", "description": "Versão do template ativado" },
+        { "name": "self_check_score", "type": "number", "description": "Confiança do candidato aprovado (0–1)" }
+      ]
+    },
+    {
+      "name": "franchisee_cinema_template_rejected",
+      "description": "Franqueado rejeitou um padrão candidato de extração de cinema (task 034)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "template_version", "type": "number", "description": "Versão do candidato rejeitado" },
+        { "name": "self_check_score", "type": "number", "description": "Confiança do candidato rejeitado (0–1)" }
+      ]
+    },
+    {
+      "name": "pwa_cinema_tab_view",
+      "description": "Morador abriu a aba Cinema no PWA da cidade (task 036)",
+      "platform": "web",
+      "key_event": false,
+      "params": []
+    },
+    {
+      "name": "pwa_cinema_ticket_click",
+      "description": "Morador clicou em Comprar para ir ao site do cinema (task 036)",
+      "platform": "web",
+      "key_event": true,
+      "params": []
+    },
+    {
+      "name": "pwa_cinema_clear_filters",
+      "description": "Morador limpou filtros após combinação sem resultado na aba Cinema (task 036)",
+      "platform": "web",
+      "key_event": false,
+      "params": []
+    },
+    {
+      "name": "pwa_cinema_week_changed",
+      "description": "Morador navegou para outra semana publicada na aba Cinema (task 036)",
+      "platform": "web",
+      "key_event": false,
+      "params": [
+        { "name": "week_direction", "type": "string", "description": "prev | next" }
+      ]
+    }
+  ],
+  "custom_dimensions": [
+    {
+      "parameter": "billing_type",
+      "display_name": "Billing Type",
+      "scope": "event",
+      "description": "Método de pagamento associado ao evento (card | pix)"
+    },
+    {
+      "parameter": "item_type",
+      "display_name": "Item Type",
+      "scope": "event",
+      "description": "Tipo de item contratado (base | module | service)"
+    },
+    {
+      "parameter": "subscription_status",
+      "display_name": "Subscription Status",
+      "scope": "event",
+      "description": "Status da assinatura no momento do evento"
+    },
+    {
+      "parameter": "checkout_result",
+      "display_name": "Checkout Result",
+      "scope": "event",
+      "description": "Resultado exibido na página de retorno do checkout hospedado (013)"
+    },
+    {
+      "parameter": "review_state",
+      "display_name": "Review State",
+      "scope": "event",
+      "description": "Estado da tela de avaliações no carregamento (with_reviews | empty)"
+    },
+    {
+      "parameter": "review_filter",
+      "display_name": "Review Filter",
+      "scope": "event",
+      "description": "Filtro ou ordenação aplicado na lista de avaliações"
+    },
+    {
+      "parameter": "review_rating",
+      "display_name": "Review Rating",
+      "scope": "event",
+      "description": "Nota (1-5) da avaliação associada ao evento"
+    },
+    {
+      "parameter": "review_report_reason",
+      "display_name": "Review Report Reason",
+      "scope": "event",
+      "description": "Motivo informado na denúncia de avaliação"
+    },
+    {
+      "parameter": "collection_result",
+      "display_name": "Collection Result",
+      "scope": "event",
+      "description": "Resultado da coleta assistida de programação de cinema (succeeded | failed)"
+    },
+    {
+      "parameter": "week_direction",
+      "display_name": "Week Direction",
+      "scope": "event",
+      "description": "Direção da navegação de semana na aba Cinema do PWA (prev | next)"
+    }
+  ],
+  "custom_metrics": [],
+  "mobile_custom_traces": [],
+  "quota_notes": "GA4 standard: 50 custom dimensions event-scoped, 25 user-scoped, 10 item-scoped, 50 custom metrics. Reusar parâmetros para preservar quota."
+}

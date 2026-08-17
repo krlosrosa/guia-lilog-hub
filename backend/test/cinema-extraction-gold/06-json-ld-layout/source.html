@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cine JSON-LD</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ScreeningEvent",
+            "startDate": "2026-08-12T19:30:00-03:00",
+            "workPresented": { "@type": "Movie", "name": "Filme JSON-LD" },
+            "offers": { "price": "24.00", "priceCurrency": "BRL" }
+          },
+          {
+            "@type": "ScreeningEvent",
+            "startDate": "2026-08-14T21:00:00-03:00",
+            "workPresented": { "@type": "Movie", "name": "Filme JSON-LD" },
+            "offers": { "price": "26.00", "priceCurrency": "BRL" }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Programação</h1>
+  </body>
+</html>

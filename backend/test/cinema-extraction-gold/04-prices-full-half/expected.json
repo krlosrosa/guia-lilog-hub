@@ -1,0 +1,16 @@
+{
+  "weekStart": "2026-08-11",
+  "films": [
+    {
+      "title": "Comédia da Vila",
+      "sessions": [
+        {
+          "date": "2026-08-14",
+          "startTime": "22:00",
+          "priceFullCents": 3200,
+          "priceHalfCents": 1600
+        }
+      ]
+    }
+  ]
+}

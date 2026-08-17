@@ -1,0 +1,579 @@
+{
+  "description": "POST /v3/checkouts — respostas de validacao reais do sandbox Asaas coletadas no spike da task 013.",
+  "endpoint": "POST https://api-sandbox.asaas.com/v3/checkouts",
+  "capturedAt": "2026-08-14",
+  "anonymization": "Substituidos apenas identificadores da conta sandbox (customer e walletId). Nenhum dado pessoal real presente.",
+  "cases": {
+    "creditCardAndPixWithRecurrent": {
+      "question": "Q2",
+      "note": "billingTypes CREDIT_CARD+PIX com chargeTypes RECURRENT",
+      "request": {
+        "billingTypes": [
+          "CREDIT_CARD",
+          "PIX"
+        ],
+        "chargeTypes": [
+          "RECURRENT"
+        ],
+        "minutesToExpire": 60,
+        "callback": {
+          "successUrl": "https://exemplo.localhost.test/assinaturas/checkout/sucesso",
+          "cancelUrl": "https://exemplo.localhost.test/assinaturas/checkout/cancelado",
+          "expiredUrl": "https://exemplo.localhost.test/assinaturas/checkout/expirado"
+        },
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000001",
+        "subscription": {
+          "cycle": "MONTHLY",
+          "nextDueDate": "2026-09-15"
+        },
+        "externalReference": "spike-013-ext-ref-0001"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            {
+              "code": "invalid_object",
+              "description": "Para gerar cobranças com Pix é necessário criar uma chave Pix no Asaas."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O método de pagamento CREDIT_CARD é o único método de pagamento permitido para operações RECURRENT"
+            },
+            {
+              "code": "invalid_object",
+              "description": "O tipo de cobrança DETACHED é obrigatório para o método de pagamento PIX"
+            }
+          ]
+        }
+      }
+    },
+    "pixOnlyWithRecurrent": {
+      "question": "Q2",
+      "note": "billingTypes PIX sozinho com chargeTypes RECURRENT",
+      "request": {
+        "billingTypes": [
+          "PIX"
+        ],
+        "chargeTypes": [
+          "RECURRENT"
+        ],
+        "minutesToExpire": 60,
+        "callback": {
+          "successUrl": "https://exemplo.localhost.test/assinaturas/checkout/sucesso",
+          "cancelUrl": "https://exemplo.localhost.test/assinaturas/checkout/cancelado",
+          "expiredUrl": "https://exemplo.localhost.test/assinaturas/checkout/expirado"
+        },
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000001",
+        "subscription": {
+          "cycle": "MONTHLY",
+          "nextDueDate": "2026-09-15"
+        },
+        "externalReference": "spike-013-ext-ref-0001"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            {
+              "code": "invalid_object",
+              "description": "Para gerar cobranças com Pix é necessário criar uma chave Pix no Asaas."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O método de pagamento CREDIT_CARD é obrigatório para as operações RECURRENT e INSTALLMENT"
+            },
+            {
+              "code": "invalid_object",
+              "description": "O método de pagamento CREDIT_CARD é o único método de pagamento permitido para operações RECURRENT"
+            },
+            {
+              "code": "invalid_object",
+              "description": "O tipo de cobrança DETACHED é obrigatório para o método de pagamento PIX"
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo subscription é inválido."
+            }
+          ]
+        }
+      }
+    },
+    "pixOnlyWithDetached": {
+      "question": "Q2",
+      "note": "billingTypes PIX com chargeTypes DETACHED — combinacao valida, barrada apenas pela falta de chave Pix na conta sandbox",
+      "request": {
+        "billingTypes": [
+          "PIX"
+        ],
+        "chargeTypes": [
+          "DETACHED"
+        ],
+        "minutesToExpire": 60,
+        "callback": {
+          "successUrl": "https://exemplo.localhost.test/assinaturas/checkout/sucesso",
+          "cancelUrl": "https://exemplo.localhost.test/assinaturas/checkout/cancelado",
+          "expiredUrl": "https://exemplo.localhost.test/assinaturas/checkout/expirado"
+        },
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000001",
+        "externalReference": "spike-013-ext-ref-0001"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            {
+              "code": "invalid_object",
+              "description": "Para gerar cobranças com Pix é necessário criar uma chave Pix no Asaas."
+            }
+          ]
+        }
+      }
+    },
+    "customerWithoutFullData": {
+      "question": "Q3",
+      "note": "customer existente criado apenas com name/email/cpfCnpj (payload atual de ensureCustomer)",
+      "request": {
+        "billingTypes": [
+          "CREDIT_CARD"
+        ],
+        "chargeTypes": [
+          "RECURRENT"
+        ],
+        "minutesToExpire": 60,
+        "callback": {
+          "successUrl": "https://exemplo.localhost.test/assinaturas/checkout/sucesso",
+          "cancelUrl": "https://exemplo.localhost.test/assinaturas/checkout/cancelado",
+          "expiredUrl": "https://exemplo.localhost.test/assinaturas/checkout/expirado"
+        },
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000002",
+        "subscription": {
+          "cycle": "MONTHLY",
+          "nextDueDate": "2026-09-15"
+        },
+        "externalReference": "spike-013-ext-ref-0001"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            {
+              "code": "invalid_object",
+              "description": "O campo phone deve existir para o customer informado."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo cpfCnpj deve existir para o customer informado."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo address deve existir para o customer informado."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo addressNumber deve existir para o customer informado."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo postalCode deve existir para o customer informado."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo province deve existir para o customer informado."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo city deve existir para o customer informado."
+            }
+          ]
+        }
+      }
+    },
+    "splitWithPercentualValue": {
+      "question": "Q5",
+      "note": "nome de campo percentualValue (usado pelas APIs de payment/subscription) nao existe no checkout",
+      "request": {
+        "billingTypes": [
+          "CREDIT_CARD"
+        ],
+        "chargeTypes": [
+          "RECURRENT"
+        ],
+        "minutesToExpire": 60,
+        "callback": {
+          "successUrl": "https://exemplo.localhost.test/assinaturas/checkout/sucesso",
+          "cancelUrl": "https://exemplo.localhost.test/assinaturas/checkout/cancelado",
+          "expiredUrl": "https://exemplo.localhost.test/assinaturas/checkout/expirado"
+        },
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000001",
+        "subscription": {
+          "cycle": "MONTHLY",
+          "nextDueDate": "2026-09-15"
+        },
+        "externalReference": "spike-013-ext-ref-0001",
+        "splits": [
+          {
+            "walletId": "f0e1d2c3-b4a5-4968-8778-0a1b2c3d4e5f",
+            "percentualValue": 10
+          }
+        ]
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            {
+              "code": "invalid_object",
+              "description": "Um dos campos fixedValue, percentageValue, totalFixedValue deve ser informado."
+            }
+          ]
+        }
+      }
+    },
+    "splitWithUnknownWallet": {
+      "question": "Q5",
+      "note": "walletId inexistente",
+      "request": {
+        "billingTypes": [
+          "CREDIT_CARD"
+        ],
+        "chargeTypes": [
+          "RECURRENT"
+        ],
+        "minutesToExpire": 60,
+        "callback": {
+          "successUrl": "https://exemplo.localhost.test/assinaturas/checkout/sucesso",
+          "cancelUrl": "https://exemplo.localhost.test/assinaturas/checkout/cancelado",
+          "expiredUrl": "https://exemplo.localhost.test/assinaturas/checkout/expirado"
+        },
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000001",
+        "subscription": {
+          "cycle": "MONTHLY",
+          "nextDueDate": "2026-09-15"
+        },
+        "externalReference": "spike-013-ext-ref-0001",
+        "splits": [
+          {
+            "walletId": "00000000-0000-4000-8000-000000000000",
+            "percentualValue": 10
+          }
+        ]
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            {
+              "code": "invalid_object",
+              "description": "Wallet [00000000-0000-4000-8000-000000000000] inexistente."
+            },
+            {
+              "code": "invalid_object",
+              "description": "Um dos campos fixedValue, percentageValue, totalFixedValue deve ser informado."
+            }
+          ]
+        }
+      }
+    },
+    "callbackMissing": {
+      "question": "Q6",
+      "note": "objeto callback ausente",
+      "request": {
+        "billingTypes": [
+          "CREDIT_CARD"
+        ],
+        "chargeTypes": [
+          "RECURRENT"
+        ],
+        "minutesToExpire": 60,
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000001",
+        "subscription": {
+          "cycle": "MONTHLY",
+          "nextDueDate": "2026-09-15"
+        },
+        "externalReference": "spike-013-ext-ref-0001"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            {
+              "code": "invalid_object",
+              "description": "O campo callback deve ser informado."
+            }
+          ]
+        }
+      }
+    },
+    "callbackWithoutCancelUrl": {
+      "question": "Q6",
+      "note": "apenas successUrl informado",
+      "request": {
+        "billingTypes": [
+          "CREDIT_CARD"
+        ],
+        "chargeTypes": [
+          "RECURRENT"
+        ],
+        "minutesToExpire": 60,
+        "callback": {
+          "successUrl": "https://exemplo.localhost.test/ok"
+        },
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000001",
+        "subscription": {
+          "cycle": "MONTHLY",
+          "nextDueDate": "2026-09-15"
+        },
+        "externalReference": "spike-013-ext-ref-0001"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            {
+              "code": "invalid_object",
+              "description": "O campo cancelUrl deve ser informado."
+            }
+          ]
+        }
+      }
+    },
+    "callbackHttpLocalhost": {
+      "question": "Q6",
+      "note": "host localhost em http",
+      "request": {
+        "billingTypes": [
+          "CREDIT_CARD"
+        ],
+        "chargeTypes": [
+          "RECURRENT"
+        ],
+        "minutesToExpire": 60,
+        "callback": {
+          "successUrl": "http://localhost:3000/assinaturas/checkout/sucesso",
+          "cancelUrl": "http://localhost:3000/assinaturas/checkout/cancelado",
+          "expiredUrl": "http://localhost:3000/assinaturas/checkout/expirado"
+        },
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000001",
+        "subscription": {
+          "cycle": "MONTHLY",
+          "nextDueDate": "2026-09-15"
+        },
+        "externalReference": "spike-013-ext-ref-0001"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            {
+              "code": "invalid_object",
+              "description": "O campo successUrl é inválido."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo cancelUrl é inválido."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo expiredUrl é inválido."
+            }
+          ]
+        }
+      }
+    },
+    "callbackHttpsLocalhost": {
+      "question": "Q6",
+      "note": "host localhost em https — isola que a rejeicao e do host, nao do esquema",
+      "request": {
+        "billingTypes": [
+          "CREDIT_CARD"
+        ],
+        "chargeTypes": [
+          "RECURRENT"
+        ],
+        "minutesToExpire": 60,
+        "callback": {
+          "successUrl": "https://localhost:3000/assinaturas/checkout/sucesso",
+          "cancelUrl": "https://localhost:3000/assinaturas/checkout/cancelado",
+          "expiredUrl": "https://localhost:3000/assinaturas/checkout/expirado"
+        },
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000001",
+        "subscription": {
+          "cycle": "MONTHLY",
+          "nextDueDate": "2026-09-15"
+        },
+        "externalReference": "spike-013-ext-ref-0001"
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            {
+              "code": "invalid_object",
+              "description": "O campo successUrl é inválido."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo cancelUrl é inválido."
+            },
+            {
+              "code": "invalid_object",
+              "description": "O campo expiredUrl é inválido."
+            }
+          ]
+        }
+      }
+    },
+    "callbackHttpPublicHost": {
+      "question": "Q6",
+      "note": "host publico em http — controle positivo: aceito (HTTP 200), portanto nao ha exigencia de https",
+      "request": {
+        "billingTypes": [
+          "CREDIT_CARD"
+        ],
+        "chargeTypes": [
+          "RECURRENT"
+        ],
+        "minutesToExpire": 60,
+        "callback": {
+          "successUrl": "http://exemplo.com.br/assinaturas/checkout/sucesso",
+          "cancelUrl": "http://exemplo.com.br/assinaturas/checkout/cancelado",
+          "expiredUrl": "http://exemplo.com.br/assinaturas/checkout/expirado"
+        },
+        "items": [
+          {
+            "name": "Mensalidade Guia Comercial",
+            "description": "Plano base mensal",
+            "quantity": 1,
+            "value": 99.9
+          }
+        ],
+        "customer": "cus_000000000001",
+        "subscription": {
+          "cycle": "MONTHLY",
+          "nextDueDate": "2026-09-15"
+        },
+        "externalReference": "spike-013-ext-ref-0001"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "b26ee81e-500d-4af7-bb96-aaa910567d87",
+          "link": "https://sandbox.asaas.com/checkoutSession/show/b26ee81e-500d-4af7-bb96-aaa910567d87",
+          "status": "ACTIVE",
+          "minutesToExpire": 60,
+          "externalReference": "spike-013-ext-ref-0001",
+          "billingTypes": [
+            "CREDIT_CARD"
+          ],
+          "chargeTypes": [
+            "RECURRENT"
+          ],
+          "callback": {
+            "cancelUrl": "http://exemplo.com.br/assinaturas/checkout/cancelado",
+            "successUrl": "http://exemplo.com.br/assinaturas/checkout/sucesso",
+            "expiredUrl": "http://exemplo.com.br/assinaturas/checkout/expirado"
+          },
+          "items": [
+            {
+              "name": "Mensalidade Guia Comercial",
+              "description": "Plano base mensal",
+              "externalReference": null,
+              "quantity": 1,
+              "value": 99.9
+            }
+          ],
+          "subscription": {
+            "cycle": "MONTHLY",
+            "nextDueDate": "2026-09-15T03:00:00Z",
+            "endDate": null
+          },
+          "installment": null,
+          "split": null,
+          "customer": "cus_000000000001",
+          "customerData": null
+        }
+      }
+    }
+  }
+}

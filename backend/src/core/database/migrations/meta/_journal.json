@@ -1,0 +1,202 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1786395919312,
+      "tag": "0000_initial_users_cities",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1786416508894,
+      "tag": "0001_cities_slug_hostname",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1786500000000,
+      "tag": "0002_franchisees",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1786600000000,
+      "tag": "0003_establishment_owners_establishments",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1786700000000,
+      "tag": "0004_establishments_location",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1786800000000,
+      "tag": "0005_domain_schemas",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1786900000000,
+      "tag": "0006_franchisees_asaas_wallet_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1786910000000,
+      "tag": "0007_billing_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1786920000000,
+      "tag": "0008_billing_invoices_commissions_webhooks",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1786930000000,
+      "tag": "0009_billing_checkout_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1786940000000,
+      "tag": "0010_checkout_sessions_nullable_customer",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1786950000000,
+      "tag": "0011_marketing_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1786960000000,
+      "tag": "0012_marketing_onboarding_pending_question",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1786970000000,
+      "tag": "0013_establishment_billing_eligibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1786980000000,
+      "tag": "0014_establishment_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1786990000000,
+      "tag": "0015_assistant_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1787000000000,
+      "tag": "0016_pgvector_taxonomy",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1787010000000,
+      "tag": "0017_establishment_category_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1787020000000,
+      "tag": "0018_semantic_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1787030000000,
+      "tag": "0019_category_attributes",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1787040000000,
+      "tag": "0020_city_scoped_taxonomy",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1787050000000,
+      "tag": "0021_establishment_category_source",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1787060000000,
+      "tag": "0022_subscription_cancellation_reason",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1787070000000,
+      "tag": "0023_cinema_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1787080000000,
+      "tag": "0024_extraction_templates",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1787090000000,
+      "tag": "0025_collection_run_force_ai",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1787100000000,
+      "tag": "0026_extraction_template_proposed",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1787110000000,
+      "tag": "0027_extraction_template_proposed_columns",
+      "breakpoints": true
+    }
+  ]
+}

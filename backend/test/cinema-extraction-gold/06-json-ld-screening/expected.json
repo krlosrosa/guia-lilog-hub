@@ -1,0 +1,29 @@
+{
+  "weekStart": "2026-08-10",
+  "films": [
+    {
+      "title": "Duna 2",
+      "ticketUrl": "https://ingressos.example/duna-2",
+      "sessions": [
+        {
+          "date": "2026-08-12",
+          "startTime": "19:30",
+          "priceFullCents": 3200,
+          "priceHalfCents": 1600
+        }
+      ]
+    },
+    {
+      "title": "Cidade Perdida",
+      "ticketUrl": null,
+      "sessions": [
+        {
+          "date": "2026-08-13",
+          "startTime": "21:00",
+          "priceFullCents": 2800,
+          "priceHalfCents": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "realCapture": true,
+  "checkParity": true,
+  "expectedLayer": "LLM"
+}

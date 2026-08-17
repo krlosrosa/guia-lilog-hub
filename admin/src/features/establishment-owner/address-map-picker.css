@@ -1,0 +1,26 @@
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  min-height: 280px;
+  z-index: 0;
+}
+
+.leaflet-control-attribution {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+.leaflet-control-attribution a {
+  color: #1e40af !important;
+}
+
+.leaflet-bar a {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+}

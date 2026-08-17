@@ -1,0 +1,172 @@
+/*
+ * PWA design tokens — Lovable home palette + docs/skills/guia-comercial-design-tokens/tokens.json
+ */
+
+@import 'tailwindcss';
+
+@custom-variant motion-safe (@media (prefers-reduced-motion: no-preference));
+
+@theme {
+  /* Lovable / home vitrine palette */
+  --color-background: hsl(0 0% 98%);
+  --color-foreground: hsl(220 20% 10%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(220 20% 10%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(220 20% 10%);
+  --color-primary: hsl(168 80% 36%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(220 14% 96%);
+  --color-secondary-foreground: hsl(220 20% 10%);
+  --color-muted: hsl(220 14% 96%);
+  --color-muted-foreground: hsl(220 10% 46%);
+  --color-accent: hsl(38 92% 50%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(220 13% 91%);
+  --color-input: hsl(220 13% 91%);
+  --color-ring: hsl(168 80% 36%);
+  --color-premium: hsl(168 80% 36%);
+  --color-premium-foreground: hsl(0 0% 100%);
+  --color-gold: hsl(38 92% 50%);
+  --color-gold-foreground: hsl(0 0% 100%);
+  --color-silver: hsl(220 10% 62%);
+  --color-silver-foreground: hsl(0 0% 100%);
+
+  /* Legacy aliases used by cinema / shell */
+  --color-primary-default: hsl(168 80% 36%);
+  --color-primary-hover: hsl(168 80% 32%);
+  --color-neutral-50: hsl(0 0% 98%);
+  --color-neutral-100: hsl(220 14% 96%);
+  --color-neutral-200: hsl(220 13% 91%);
+  --color-neutral-400: hsl(220 10% 62%);
+  --color-neutral-500: hsl(220 10% 46%);
+  --color-neutral-900: hsl(220 20% 10%);
+  --color-neutral-950: hsl(220 20% 7%);
+  --color-surface-default: hsl(0 0% 100%);
+  --color-surface-muted: hsl(0 0% 98%);
+  --color-text-primary: hsl(220 20% 7%);
+  --color-text-muted: hsl(220 10% 46%);
+  --color-border-default: hsl(220 13% 91%);
+  --color-success-default: hsl(168 80% 36%);
+  --color-success-surface: hsl(168 80% 95%);
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  --font-sans: Inter, ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', Inter, ui-sans-serif, system-ui, sans-serif;
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-scale-in: scale-in 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  html {
+    @apply h-full font-sans antialiased;
+  }
+
+  body {
+    @apply min-h-full bg-background text-foreground;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+
+  .bg-cinema-mesh {
+    background:
+      radial-gradient(ellipse 120% 80% at 50% -20%, rgb(245 158 11 / 0.12), transparent 55%),
+      radial-gradient(circle at 15% 30%, rgb(39 39 42 / 0.6), transparent 50%),
+      radial-gradient(circle at 85% 10%, rgb(24 24 27 / 0.85), transparent 45%),
+      linear-gradient(180deg, #09090b 0%, #141416 55%, #18181b 100%);
+  }
+
+  .cinema-content-panel {
+    @apply -mt-10 rounded-t-[1.75rem] border-t border-white/80 bg-white pt-6 shadow-[0_-16px_48px_-12px_rgb(0_0_0_/_0.22)];
+  }
+
+  .cinema-detail-panel {
+    @apply -mt-8 rounded-t-[1.75rem] bg-neutral-50 px-4 pb-3 pt-2 shadow-[0_-12px_40px_-10px_rgb(0_0_0_/_0.22)];
+  }
+
+  .establishment-content-panel {
+    @apply -mt-6 rounded-t-[1.75rem] bg-background pb-4 shadow-[0_-12px_40px_-10px_rgb(0_0_0_/_0.18)];
+  }
+
+  .cinema-filter-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .cinema-filter-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cinema-session-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .cinema-session-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}

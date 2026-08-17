@@ -1,0 +1,88 @@
+{
+  "description": "List customer payments with pagination (GET /v3/payments)",
+  "query": {
+    "customerId": "cus_000000000001",
+    "paymentDateGe": "2025-08-14",
+    "paymentDateLe": "2026-08-14"
+  },
+  "pages": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/payments",
+        "query": {
+          "customer": "cus_000000000001",
+          "paymentDate[ge]": "2025-08-14",
+          "paymentDate[le]": "2026-08-14",
+          "limit": "100",
+          "offset": "0"
+        }
+      },
+      "response": {
+        "object": "list",
+        "hasMore": true,
+        "totalCount": 2,
+        "limit": 100,
+        "offset": 0,
+        "data": [
+          {
+            "object": "payment",
+            "id": "pay_000000000001",
+            "customer": "cus_000000000001",
+            "subscription": "sub_000000000001",
+            "value": 99.9,
+            "billingType": "CREDIT_CARD",
+            "status": "RECEIVED",
+            "paymentDate": "2026-07-15",
+            "split": [
+              {
+                "walletId": "wal_000000000001",
+                "percentualValue": 10,
+                "totalValue": 9.99
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/payments",
+        "query": {
+          "customer": "cus_000000000001",
+          "paymentDate[ge]": "2025-08-14",
+          "paymentDate[le]": "2026-08-14",
+          "limit": "100",
+          "offset": "100"
+        }
+      },
+      "response": {
+        "object": "list",
+        "hasMore": false,
+        "totalCount": 2,
+        "limit": 100,
+        "offset": 100,
+        "data": [
+          {
+            "object": "payment",
+            "id": "pay_000000000002",
+            "customer": "cus_000000000001",
+            "subscription": null,
+            "value": 49.9,
+            "billingType": "PIX",
+            "status": "CONFIRMED",
+            "paymentDate": "2026-08-01",
+            "split": [
+              {
+                "walletId": "wal_000000000001",
+                "percentualValue": 10,
+                "totalValue": 4.99
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

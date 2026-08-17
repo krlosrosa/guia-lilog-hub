@@ -1,0 +1,21 @@
+export const REVIEW_NOT_FOUND_REASON = 'REVIEW_NOT_FOUND' as const;
+export const REVIEW_ALREADY_ANSWERED_REASON = 'REVIEW_ALREADY_ANSWERED' as const;
+export const REVIEW_REPLY_NOT_FOUND_REASON = 'REVIEW_REPLY_NOT_FOUND' as const;
+export const REVIEW_REPLY_INVALID_REASON = 'REVIEW_REPLY_INVALID' as const;
+export const REVIEW_REPORT_ALREADY_PENDING_REASON =
+  'REVIEW_REPORT_ALREADY_PENDING' as const;
+
+export type ReviewFailureReason =
+  | typeof REVIEW_NOT_FOUND_REASON
+  | typeof REVIEW_ALREADY_ANSWERED_REASON
+  | typeof REVIEW_REPLY_NOT_FOUND_REASON
+  | typeof REVIEW_REPLY_INVALID_REASON
+  | typeof REVIEW_REPORT_ALREADY_PENDING_REASON;
+
+export type ReviewReportReason =
+  | 'OFFENSIVE'
+  | 'FAKE_OR_SPAM'
+  | 'NOT_A_CUSTOMER'
+  | 'OTHER';
+
+export type ReviewReportStatus = 'PENDING' | 'ACCEPTED' | 'REJECTED';

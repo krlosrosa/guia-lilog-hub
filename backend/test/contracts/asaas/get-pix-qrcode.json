@@ -1,0 +1,12 @@
+{
+  "description": "Fetch Pix QR code for a pending payment",
+  "request": {
+    "method": "GET",
+    "path": "/payments/pay_000000000001/pixQrCode"
+  },
+  "response": {
+    "encodedImage": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+    "payload": "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-426614174000520400005303986540549.905802BR5925Guia Comercial Ltda6009Blumenau62070503***6304ABCD",
+    "expirationDate": "2026-08-20T23:59:59.000-03:00"
+  }
+}

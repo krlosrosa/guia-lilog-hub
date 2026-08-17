@@ -1,0 +1,42 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Guia Comercial — tema área do dono de estabelecimento (azul comercial + âmbar, distinto do admin zinc e franqueado índigo)",
+  "$extends": "tokens.json",
+  "$contrastChecks": {
+    "pairs": [
+      { "fg": "{color.primary.foreground}", "bg": "{color.primary.default}", "ratioMin": 4.5, "label": "primary button" },
+      { "fg": "{color.text.primary}", "bg": "{color.surface.default}", "ratioMin": 4.5, "label": "body on surface" }
+    ]
+  },
+  "color": {
+    "primary": {
+      "default": { "$value": "#2563eb", "$type": "color" },
+      "foreground": { "$value": "#ffffff", "$type": "color" },
+      "hover": { "$value": "#1d4ed8", "$type": "color" },
+      "muted": { "$value": "#dbeafe", "$type": "color" }
+    },
+    "accent": {
+      "default": { "$value": "#f59e0b", "$type": "color" },
+      "foreground": { "$value": "#78350f", "$type": "color" },
+      "muted": { "$value": "#fef3c7", "$type": "color" }
+    },
+    "surface": {
+      "default": { "$value": "#ffffff", "$type": "color" },
+      "muted": { "$value": "#f8fafc", "$type": "color" },
+      "warm": { "$value": "#fffbeb", "$type": "color" }
+    },
+    "text": {
+      "primary": { "$value": "#0f172a", "$type": "color" },
+      "muted": { "$value": "#64748b", "$type": "color" }
+    },
+    "border": {
+      "default": { "$value": "#e2e8f0", "$type": "color" }
+    }
+  },
+  "fontFamily": {
+    "sans": {
+      "$value": ["Inter", "ui-sans-serif", "system-ui", "Segoe UI", "Roboto", "sans-serif"],
+      "$type": "fontFamily"
+    }
+  }
+}

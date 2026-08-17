@@ -1,0 +1,79 @@
+{
+  "description": "Mínimo de dados de cliente aceito por POST /v3/checkouts no sandbox Asaas (task 013). Responde à decisão de NÃO coletar nem armazenar dados pessoais do pagador: omitir customer e customerData por completo é válido, e o pagador preenche tudo na página hospedada.",
+  "endpoint": "POST https://api-sandbox.asaas.com/v3/checkouts",
+  "capturedAt": "2026-08-14",
+  "anonymization": "Nenhum identificador real de conta aparece: os casos não referenciam cliente existente. O CPF usado no terceiro caso é sintético (dígitos verificadores válidos, não pertence a pessoa real).",
+  "conclusion": "A regra é tudo-ou-nada: ou o cliente é informado por completo, ou não é informado. Não existe meio-termo parcial.",
+  "cases": {
+    "noCustomerAtAll": {
+      "note": "CAMINHO ESCOLHIDO. Sem customer e sem customerData a criação retorna 200 e ambos os campos voltam nulos. O Asaas coleta nome, CPF/CNPJ, telefone e endereço na própria página hospedada. Consequência: não há como pré-preencher dados, e o casamento por cliente deixa de existir como âncora no momento da criação.",
+      "request": {
+        "billingTypes": ["CREDIT_CARD"],
+        "chargeTypes": ["RECURRENT"],
+        "minutesToExpire": 10,
+        "callback": {
+          "successUrl": "https://saopaulo.exemplo.com.br/assinaturas/checkout/sucesso",
+          "cancelUrl": "https://saopaulo.exemplo.com.br/assinaturas/checkout/cancelado"
+        },
+        "items": [
+          {
+            "name": "Mensalidade",
+            "description": "Plano base",
+            "quantity": 1,
+            "value": 199.9
+          }
+        ],
+        "subscription": { "cycle": "MONTHLY", "nextDueDate": "2026-09-15" },
+        "externalReference": "probe-customerdata"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "12354897-5dff-4c09-ae47-401d3ebf5c5a",
+          "link": "https://sandbox.asaas.com/checkoutSession/show/12354897-5dff-4c09-ae47-401d3ebf5c5a",
+          "customer": null,
+          "customerData": null
+        }
+      }
+    },
+    "customerDataNameEmailOnly": {
+      "note": "customerData parcial é rejeitado: informar o objeto obriga a informá-lo inteiro. Note que aqui o campo de telefone se chama `phoneNumber`, e não `phone` como na validação por `customer`.",
+      "request": { "customerData": { "name": "…", "email": "…" } },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            { "description": "O campo cpfCnpj deve ser informado." },
+            { "description": "O campo phoneNumber deve ser informado." },
+            { "description": "O campo address deve ser informado." },
+            { "description": "O campo addressNumber deve ser informado." },
+            { "description": "O campo postalCode deve ser informado." },
+            { "description": "O campo province deve ser informado." }
+          ]
+        }
+      }
+    },
+    "customerDataWithCpf": {
+      "note": "Acrescentar apenas o cpfCnpj não basta: telefone e endereço completo continuam obrigatórios. Confirma que não existe subconjunto viável de customerData.",
+      "request": {
+        "customerData": { "name": "…", "email": "…", "cpfCnpj": "<sintético>" }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "errors": [
+            { "description": "O campo phoneNumber deve ser informado." },
+            { "description": "O campo address deve ser informado." },
+            { "description": "O campo addressNumber deve ser informado." },
+            { "description": "O campo postalCode deve ser informado." },
+            { "description": "O campo province deve ser informado." }
+          ]
+        }
+      }
+    },
+    "customerWithoutFullData": {
+      "note": "Para contraste, medido no spike da task 1.0 e registrado em checkout-create-errors.json: referenciar por `customer` um cliente cadastrado só com nome/e-mail/CPF também falha, exigindo phone, cpfCnpj, address, addressNumber, postalCode, province e city.",
+      "response": { "status": 400 }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "guia-comercial",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix admin install && npm --prefix pwa install",
+    "dev": "nf start -p 3001",
+    "uat": "docker compose --env-file ./backend/.env.uat -f docker-compose.uat.yml up -d --build",
+    "uat:down": "docker compose -f docker-compose.uat.yml down",
+    "uat:logs": "docker compose -f docker-compose.uat.yml logs -f",
+    "prod": "docker compose --env-file ./.env.prod -f docker-compose.prod.yml up -d --build",
+    "prod:down": "docker compose --env-file ./.env.prod -f docker-compose.prod.yml down",
+    "prod:logs": "docker compose --env-file ./.env.prod -f docker-compose.prod.yml logs -f",
+    "test:up": "docker compose -f docker-compose.test.yml up -d --wait --build",
+    "test:down": "docker compose -f docker-compose.test.yml down -v",
+    "test:logs": "docker compose -f docker-compose.test.yml logs -f",
+    "ci:lint": "npm --prefix backend run lint && npm --prefix admin run lint && npm --prefix pwa run lint",
+    "ci:lint:fix": "npm --prefix backend run lint:fix && npm --prefix admin run lint:fix && npm --prefix pwa run lint:fix",
+    "ci:test": "npm --prefix backend run test && npm --prefix admin run test && npm --prefix pwa run test",
+    "ci:typecheck": "npm --prefix backend run typecheck && npm --prefix admin run typecheck && npm --prefix pwa run typecheck",
+    "ci:build": "npm --prefix backend run build && npm --prefix admin run build && npm --prefix pwa run build",
+    "smoke": "node scripts/smoke-foundation.mjs",
+    "prepare": "node scripts/prepare.mjs"
+  },
+  "devDependencies": {
+    "foreman": "^3.0.1",
+    "lefthook": "^1.11.0"
+  }
+}

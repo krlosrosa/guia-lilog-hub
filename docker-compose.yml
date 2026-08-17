@@ -1,0 +1,3 @@
+# Dev compose placeholder — Postgres and Redis are external (see README).
+# Add auxiliary services here later (e.g. MailHog) if needed.
+services: {}

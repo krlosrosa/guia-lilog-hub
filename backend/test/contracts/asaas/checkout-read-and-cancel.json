@@ -1,0 +1,69 @@
+{
+  "description": "Ausencia de leitura e contrato de cancelamento de checkout no sandbox Asaas (spike da task 013). Nomes de campo preservados como o Asaas devolve.",
+  "endpoint": "GET/POST/DELETE https://api-sandbox.asaas.com/v3/checkouts",
+  "capturedAt": "2026-08-14",
+  "anonymization": "Substituidos apenas identificadores da conta sandbox: customer real -> cus_000000000001, walletId real -> f0e1d2c3-b4a5-4968-8778-0a1b2c3d4e5f. Nenhum outro campo foi alterado; a resposta nao contem CPF/CNPJ/e-mail.",
+  "cases": {
+    "readByIdDoesNotExist": {
+      "note": "Confirma a premissa da techspec: nao existe leitura de checkout, o estado da sessao so pode ser reconstruido por webhook + tabela local billing.checkout_sessions.",
+      "request": "GET /v3/checkouts/{checkoutId}",
+      "response": { "status": 404, "body": "" }
+    },
+    "listDoesNotExist": {
+      "note": "Nao ha listagem: descarta tambem reconciliacao por varredura de checkouts.",
+      "request": "GET /v3/checkouts?limit=2",
+      "response": { "status": 404, "body": "" }
+    },
+    "readSingularPathDoesNotExist": {
+      "note": "Path alternativo no singular tambem inexiste.",
+      "request": "GET /v3/checkout/{checkoutId}",
+      "response": { "status": 404, "body": "" }
+    },
+    "cancelIsPostToCancelSubresource": {
+      "note": "Cancelamento e POST no subrecurso /cancel e devolve o objeto completo com status CANCELED. E a unica forma de obter o estado atual de um checkout pela API, mas por ser mutacao nao serve como leitura.",
+      "request": "POST /v3/checkouts/{checkoutId}/cancel",
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "b187a0e4-5aa3-4789-8e15-442f90b7c593",
+          "link": "https://sandbox.asaas.com/checkoutSession/show/b187a0e4-5aa3-4789-8e15-442f90b7c593",
+          "status": "CANCELED",
+          "minutesToExpire": 60,
+          "externalReference": "7b2c3d4e-5f60-4a71-8b82-93c4d5e6f708",
+          "billingTypes": ["CREDIT_CARD"],
+          "chargeTypes": ["DETACHED"],
+          "callback": {
+            "cancelUrl": "https://saopaulo.exemplo.com.br/assinaturas/checkout/cancelado?session=7b2c3d4e-5f60-4a71-8b82-93c4d5e6f708",
+            "successUrl": "https://saopaulo.exemplo.com.br/assinaturas/checkout/sucesso?session=7b2c3d4e-5f60-4a71-8b82-93c4d5e6f708",
+            "expiredUrl": "https://saopaulo.exemplo.com.br/assinaturas/checkout/expirado?session=7b2c3d4e-5f60-4a71-8b82-93c4d5e6f708"
+          },
+          "items": [
+            {
+              "name": "Impulsionamento de anuncio",
+              "description": "Servico avulso",
+              "externalReference": null,
+              "quantity": 1,
+              "value": 49.9
+            }
+          ],
+          "subscription": null,
+          "installment": null,
+          "split": [
+            {
+              "walletId": "f0e1d2c3-b4a5-4968-8778-0a1b2c3d4e5f",
+              "fixedValue": null,
+              "percentageValue": 10,
+              "totalFixedValue": null
+            }
+          ],
+          "customer": "cus_000000000001"
+        }
+      }
+    },
+    "deleteDoesNotExist": {
+      "note": "DELETE nao e o verbo de cancelamento.",
+      "request": "DELETE /v3/checkouts/{checkoutId}",
+      "response": { "status": 404, "body": "" }
+    }
+  }
+}

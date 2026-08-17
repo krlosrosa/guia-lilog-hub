@@ -1,0 +1,27 @@
+{
+  "description": "Create standalone Pix payment with franchise split",
+  "request": {
+    "customer": "cus_000000000001",
+    "billingType": "PIX",
+    "value": 49.9,
+    "dueDate": "2026-08-20",
+    "description": "Serviço avulso — Destaque na vitrine",
+    "externalReference": "svc_22222222-2222-4222-8222-222222222222",
+    "split": [
+      {
+        "walletId": "wal_000000000001",
+        "percentualValue": 10
+      }
+    ]
+  },
+  "response": {
+    "object": "payment",
+    "id": "pay_000000000001",
+    "customer": "cus_000000000001",
+    "billingType": "PIX",
+    "value": 49.9,
+    "status": "PENDING",
+    "dueDate": "2026-08-20",
+    "invoiceUrl": "https://sandbox.asaas.com/i/000000000001"
+  }
+}

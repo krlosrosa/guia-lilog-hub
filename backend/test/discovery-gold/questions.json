@@ -1,0 +1,352 @@
+[
+  {
+    "id": "q001",
+    "categoryRoot": "BEAUTY",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "quero cortar o cabelo",
+    "relevantEstablishmentSlugs": ["barbearia-centro"]
+  },
+  {
+    "id": "q002",
+    "categoryRoot": "BEAUTY",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "fazer a barba",
+    "relevantEstablishmentSlugs": ["barbearia-centro"]
+  },
+  {
+    "id": "q003",
+    "categoryRoot": "BEAUTY",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "salão de beleza perto de mim",
+    "relevantEstablishmentSlugs": ["salao-bella"]
+  },
+  {
+    "id": "q004",
+    "categoryRoot": "BEAUTY",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "manicure e pedicure",
+    "relevantEstablishmentSlugs": ["nails-studio"]
+  },
+  {
+    "id": "q005",
+    "categoryRoot": "BEAUTY",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "depilação a laser",
+    "relevantEstablishmentSlugs": ["estetica-laser"]
+  },
+  {
+    "id": "q006",
+    "categoryRoot": "BEAUTY",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "spa relaxante",
+    "relevantEstablishmentSlugs": ["spa-vital"]
+  },
+  {
+    "id": "q007",
+    "categoryRoot": "FOOD",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "onde jantar hoje",
+    "relevantEstablishmentSlugs": ["restaurante-a", "restaurante-b"]
+  },
+  {
+    "id": "q008",
+    "categoryRoot": "FOOD",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "pizza delivery",
+    "relevantEstablishmentSlugs": ["pizzaria-napoli"]
+  },
+  {
+    "id": "q009",
+    "categoryRoot": "FOOD",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "hambúrguer artesanal",
+    "relevantEstablishmentSlugs": ["burger-house"]
+  },
+  {
+    "id": "q010",
+    "categoryRoot": "FOOD",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "café da manhã",
+    "relevantEstablishmentSlugs": ["padaria-central"]
+  },
+  {
+    "id": "q011",
+    "categoryRoot": "FOOD",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "comida japonesa",
+    "relevantEstablishmentSlugs": ["sushi-ichiban"]
+  },
+  {
+    "id": "q012",
+    "categoryRoot": "FOOD",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "churrasco rodízio",
+    "relevantEstablishmentSlugs": ["churrascaria-gaucha"]
+  },
+  {
+    "id": "q013",
+    "categoryRoot": "HEALTH",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "consultório dentista",
+    "relevantEstablishmentSlugs": ["odontologia-sorriso"]
+  },
+  {
+    "id": "q014",
+    "categoryRoot": "HEALTH",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "clínica de fisioterapia",
+    "relevantEstablishmentSlugs": ["fisio-movimento"]
+  },
+  {
+    "id": "q015",
+    "categoryRoot": "HEALTH",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "psicólogo online",
+    "relevantEstablishmentSlugs": ["psicologia-acolher"]
+  },
+  {
+    "id": "q016",
+    "categoryRoot": "HEALTH",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "laboratório de exames",
+    "relevantEstablishmentSlugs": ["lab-diagnose"]
+  },
+  {
+    "id": "q017",
+    "categoryRoot": "HEALTH",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "nutricionista esportivo",
+    "relevantEstablishmentSlugs": ["nutri-performance"]
+  },
+  {
+    "id": "q018",
+    "categoryRoot": "HEALTH",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "farmácia de plantão",
+    "relevantEstablishmentSlugs": ["farmacia-popular"]
+  },
+  {
+    "id": "q019",
+    "categoryRoot": "SERVICES",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "eletricista residencial",
+    "relevantEstablishmentSlugs": ["eletrica-pratica"]
+  },
+  {
+    "id": "q020",
+    "categoryRoot": "SERVICES",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "encanador urgente",
+    "relevantEstablishmentSlugs": ["hidro-fix"]
+  },
+  {
+    "id": "q021",
+    "categoryRoot": "SERVICES",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "lavanderia self service",
+    "relevantEstablishmentSlugs": ["lavanderia-express"]
+  },
+  {
+    "id": "q022",
+    "categoryRoot": "SERVICES",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "oficina mecânica",
+    "relevantEstablishmentSlugs": ["auto-center-rapido"]
+  },
+  {
+    "id": "q023",
+    "categoryRoot": "SERVICES",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "impressão e cópias",
+    "relevantEstablishmentSlugs": ["copy-print"]
+  },
+  {
+    "id": "q024",
+    "categoryRoot": "SERVICES",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "contador para mei",
+    "relevantEstablishmentSlugs": ["contabil-facil"]
+  },
+  {
+    "id": "q025",
+    "categoryRoot": "RETAIL",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "loja de roupas femininas",
+    "relevantEstablishmentSlugs": ["moda-feminina-chic"]
+  },
+  {
+    "id": "q026",
+    "categoryRoot": "RETAIL",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "pet shop ração",
+    "relevantEstablishmentSlugs": ["pet-amigo"]
+  },
+  {
+    "id": "q027",
+    "categoryRoot": "RETAIL",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "material de construção",
+    "relevantEstablishmentSlugs": ["constru-max"]
+  },
+  {
+    "id": "q028",
+    "categoryRoot": "RETAIL",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "floricultura buquê",
+    "relevantEstablishmentSlugs": ["flores-do-vale"]
+  },
+  {
+    "id": "q029",
+    "categoryRoot": "RETAIL",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "informática assistência",
+    "relevantEstablishmentSlugs": ["info-tech"]
+  },
+  {
+    "id": "q030",
+    "categoryRoot": "RETAIL",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "presentes criativos",
+    "relevantEstablishmentSlugs": ["gift-box"]
+  },
+  {
+    "id": "q031",
+    "categoryRoot": "LEISURE",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "academia musculação",
+    "relevantEstablishmentSlugs": ["academia-forca"]
+  },
+  {
+    "id": "q032",
+    "categoryRoot": "LEISURE",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "estúdio de pilates",
+    "relevantEstablishmentSlugs": ["pilates-core"]
+  },
+  {
+    "id": "q033",
+    "categoryRoot": "LEISURE",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "escola de natação infantil",
+    "relevantEstablishmentSlugs": ["nata-kids"]
+  },
+  {
+    "id": "q034",
+    "categoryRoot": "LEISURE",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "bar com música ao vivo",
+    "relevantEstablishmentSlugs": ["bar-do-ze"]
+  },
+  {
+    "id": "q035",
+    "categoryRoot": "LEISURE",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "cinema perto",
+    "relevantEstablishmentSlugs": ["cine-center"]
+  },
+  {
+    "id": "q036",
+    "categoryRoot": "LEISURE",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "parque infantil aniversário",
+    "relevantEstablishmentSlugs": ["buffet-kids"]
+  },
+  {
+    "id": "q037",
+    "categoryRoot": "BEAUTY",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "cabeleireiro masculino",
+    "relevantEstablishmentSlugs": ["barbearia-centro"]
+  },
+  {
+    "id": "q038",
+    "categoryRoot": "FOOD",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "marmita fit",
+    "relevantEstablishmentSlugs": ["marmita-saudavel"]
+  },
+  {
+    "id": "q039",
+    "categoryRoot": "HEALTH",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "dermatologista",
+    "relevantEstablishmentSlugs": ["derma-clinic"]
+  },
+  {
+    "id": "q040",
+    "categoryRoot": "SERVICES",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "dedetização apartamento",
+    "relevantEstablishmentSlugs": ["praga-zero"]
+  },
+  {
+    "id": "q041",
+    "categoryRoot": "RETAIL",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "bicicletaria conserto",
+    "relevantEstablishmentSlugs": ["bike-shop"]
+  },
+  {
+    "id": "q042",
+    "categoryRoot": "LEISURE",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "aula de dança",
+    "relevantEstablishmentSlugs": ["danca-movimento"]
+  },
+  {
+    "id": "q043",
+    "categoryRoot": "BEAUTY",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "design de sobrancelha",
+    "relevantEstablishmentSlugs": ["brow-studio"]
+  },
+  {
+    "id": "q044",
+    "categoryRoot": "FOOD",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "sorvete artesanal",
+    "relevantEstablishmentSlugs": ["sorveteria-gelato"]
+  },
+  {
+    "id": "q045",
+    "categoryRoot": "HEALTH",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "vacina viagem",
+    "relevantEstablishmentSlugs": ["clinica-vacinas"]
+  },
+  {
+    "id": "q046",
+    "categoryRoot": "SERVICES",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "chaveiro 24 horas",
+    "relevantEstablishmentSlugs": ["chaveiro-express"]
+  },
+  {
+    "id": "q047",
+    "categoryRoot": "RETAIL",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "loja de celular",
+    "relevantEstablishmentSlugs": ["mobile-store"]
+  },
+  {
+    "id": "q048",
+    "categoryRoot": "LEISURE",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "escape room",
+    "relevantEstablishmentSlugs": ["escape-mystery"]
+  },
+  {
+    "id": "q049",
+    "categoryRoot": "FOOD",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "açaí com granola",
+    "relevantEstablishmentSlugs": ["acai-tropical"]
+  },
+  {
+    "id": "q050",
+    "categoryRoot": "SERVICES",
+    "cityId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "query": "frete e mudança",
+    "relevantEstablishmentSlugs": ["mudanca-facil"]
+  }
+]
